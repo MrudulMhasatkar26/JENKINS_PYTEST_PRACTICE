@@ -24,12 +24,14 @@ pipeline {
     }
 
     post {
-        always {
-            publishHTML([
-                reportDir: '.',
-                reportFiles: 'report.html',
-                reportName: 'Pytest HTML Report'
-            ])
-        }
+    always {
+        publishHTML([
+            reportDir: '.',
+            reportFiles: 'report.html',
+            reportName: 'Pytest HTML Report',
+            keepAll: true,
+            alwaysLinkToLastBuild: true,
+            allowMissing: false
+        ])
     }
 }
