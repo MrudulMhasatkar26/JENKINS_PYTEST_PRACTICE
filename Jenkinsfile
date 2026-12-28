@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -20,18 +21,18 @@ pipeline {
                 bat 'python -m pytest -v --html=report.html --self-contained-html'
             }
         }
-
     }
 
     post {
-    always {
-        publishHTML([
-            reportDir: '.',
-            reportFiles: 'report.html',
-            reportName: 'Pytest HTML Report',
-            keepAll: true,
-            alwaysLinkToLastBuild: true,
-            allowMissing: false
-        ])
+        always {
+            publishHTML([
+                reportDir: '.',
+                reportFiles: 'report.html',
+                reportName: 'Pytest HTML Report',
+                keepAll: true,
+                alwaysLinkToLastBuild: true,
+                allowMissing: false
+            ])
+        }
     }
 }
