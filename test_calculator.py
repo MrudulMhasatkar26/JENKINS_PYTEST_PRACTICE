@@ -22,3 +22,6 @@ def test_division_by_zero():
         divide(10, 0)
     except ValueError:
         assert True
+
+def test_addition():
+    assert add(10, 5) == 20
