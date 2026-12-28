@@ -24,4 +24,4 @@ def test_division_by_zero():
         assert True
 
 def test_addition():
-    assert add(10, 5) == 20
+    assert add(10, 5) == 15
