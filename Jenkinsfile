@@ -17,9 +17,19 @@ pipeline {
 
         stage('Run Pytest') {
             steps {
-                bat 'python -m pytest -v'
+                bat 'python -m pytest -v --html=report.html --self-contained-html'
             }
         }
 
+    }
+
+    post {
+        always {
+            publishHTML([
+                reportDir: '.',
+                reportFiles: 'report.html',
+                reportName: 'Pytest HTML Report'
+            ])
+        }
     }
 }
